@@ -1,0 +1,219 @@
+
+plugins { 
+    id "com.android.application" 
+    id "dev.flutter.flutter-gradle-plugin" 
+    id "com.google.protobuf" version "0.10.0" 
+    id "com.squareup.wire" version "6.4.7"
+}
+
+wire {
+    kotlin {
+        android = true
+    }
+    protoPath {
+        srcDir 'src/main/protos'
+    }
+    sourcePath {
+        srcDir 'src/main/protos/'
+        include '**'
+    }
+}
+
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+
+boolean hasKeyStore = false
+
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('key.properties')
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+    hasKeyStore = true
+} else {
+    println "+++"
+    println "No keystore defined. The app will not be signed."
+    println "Create a android/key.properties file with the following properties:"
+    println "storePassword"
+    println "keyPassword"
+    println "keyAlias"
+    println "storeFile"
+    println "+++"
+}
+
+// The lint that runs in a release build (AGP 9.3) calls Java 21 APIs (List.removeLast) and
+// crashes on an older JDK with "Unexpected failure during lint analysis". Say so up front.
+if (gradle.startParameter.taskNames.any { it.toLowerCase().contains('release') } &&
+        !JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_21)) {
+    throw new GradleException("A release build of the Android app needs JDK 21 or newer to run Gradle " +
+            "(found ${JavaVersion.current()}): set JAVA_HOME, or `flutter config --jdk-dir <jdk 21>`.")
+}
+
+def flutterVersionCode = localProperties.getProperty('flutter.versionCode')?: '1'
+
+def flutterVersionName = localProperties.getProperty('flutter.versionName') ?: '1.0'
+
+android {
+    namespace 'com.hiddify.hiddify'
+    testNamespace "test.com.hiddify.hiddify"
+    compileSdkVersion 36
+    ndkVersion "28.2.13676358"
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+
+    defaultConfig {
+        applicationId "com.tokyovpn.m4k7q2xz"
+        minSdkVersion flutter.minSdkVersion
+        targetSdkVersion 36
+        versionCode flutterVersionCode.toInteger()
+        versionName flutterVersionName
+        multiDexEnabled true
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    splits {
+        abi {
+            // An app bundle is split by Google Play itself; with ABI splits on, AGP 9's optimized
+            // resource shrinking leaves one shrunk-resources file per APK and bundleRelease fails
+            // (issuetracker.google.com/402800800).
+            enable !gradle.startParameter.taskNames.any { it.toLowerCase().contains("bundle") }
+            reset()
+            //noinspection ChromeOsAbiSupport
+            include "x86_64", "armeabi-v7a", "arm64-v8a"
+
+            universalApk true
+        }
+    }
+
+    if (hasKeyStore) {
+        signingConfigs {
+            release {
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+                storeFile file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (hasKeyStore) {
+                signingConfig signingConfigs.release
+            } else {
+                signingConfig signingConfigs.debug
+            }
+            ndk {
+                //noinspection ChromeOsAbiSupport
+                abiFilters "x86_64", "armeabi-v7a", "arm64-v8a"
+                debugSymbolLevel 'FULL'
+            }
+        }
+    }
+
+    buildFeatures {
+        viewBinding true
+        aidl true
+        buildConfig true
+    }
+
+    packaging {
+        jniLibs {
+            // store native libs (mainly the Go core) compressed in the APK; Android extracts them
+            // at install. Much smaller download, slightly larger installed size and install time.
+            useLegacyPackaging = true
+        }
+    }
+
+}
+
+android.applicationVariants.all { variant ->
+    variant.outputs.each { output ->
+        output.versionCodeOverride = android.defaultConfig.versionCode
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+flutter {
+    source '../..'
+}
+
+// The Kotlin code uses the core's sing-ffi bindings (package com.hiddify.core). An AAR made by
+// gomobile (com.hiddify.core.libbox, cores before 6.1.2) fails with hundreds of "Unresolved
+// reference" errors instead; check libs/ first and say what to do.
+def checkHiddifyCore = tasks.register('checkHiddifyCore') {
+    def libs = file('libs')
+    inputs.dir(libs).optional()
+    doLast {
+        def aars = libs.exists() ? libs.listFiles().findAll { it.name.endsWith('.aar') } : []
+        def classesOf = { File aar ->
+            def names = []
+            new java.util.zip.ZipFile(aar).withCloseable { zip ->
+                def jar = zip.getEntry('classes.jar')
+                if (jar == null) return
+                new java.util.zip.ZipInputStream(zip.getInputStream(jar)).withCloseable { inner ->
+                    for (def e = inner.nextEntry; e != null; e = inner.nextEntry) names << e.name
+                }
+            }
+            names
+        }
+        def old = aars.findAll { aar -> classesOf(aar).any { it.startsWith('com/hiddify/core/libbox/') } }
+        def ffi = aars.findAll { aar -> classesOf(aar).contains('com/hiddify/core/HiddifyCoreKt.class') }
+        def fix = "Run `make android-libs` (the released core) or `make build-android-libs` (the submodule)."
+        if (!old.isEmpty()) {
+            throw new GradleException("android/app/libs/${old*.name.join(', ')} is a gomobile core " +
+                    "(com.hiddify.core.libbox); this app needs the sing-ffi core (6.1.2 or newer). " +
+                    "Delete it. ${fix}")
+        }
+        if (ffi.isEmpty()) {
+            throw new GradleException("No hiddify-core AAR with the sing-ffi bindings in android/app/libs. ${fix}")
+        }
+    }
+}
+tasks.named('preBuild') { dependsOn checkHiddifyCore }
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
+
+    implementation 'com.google.code.gson:gson:2.11.0'
+    implementation 'androidx.core:core-ktx:1.16.0'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.activity:activity-ktx:1.10.1'
+    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.8.7'
+    implementation "androidx.compose.ui:ui:1.7.8"
+    implementation("com.squareup.wire:wire-grpc-client:6.4.7")
+
+    implementation 'io.grpc:grpc-okhttp:1.64.0'
+    implementation 'io.grpc:grpc-protobuf-lite:1.64.0'
+    implementation 'io.grpc:grpc-stub:1.64.0'
+//    protoPath(project(':hiddify_api'))
+//    implementation project(':hiddify_api')
+
+    testImplementation 'junit:junit:4.13.2'
+    // org.json is a stub in android.jar: the widget's config tests need the real one
+    testImplementation 'org.json:json:20240303'
+
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test:rules:1.6.1'
+    androidTestImplementation 'io.grpc:grpc-okhttp:1.64.0'
+    androidTestImplementation 'io.grpc:grpc-protobuf-lite:1.64.0'
+    androidTestImplementation 'io.grpc:grpc-stub:1.64.0'
+}

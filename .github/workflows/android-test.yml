@@ -1,0 +1,43 @@
+name: Android test APK (no key)
+
+# No secrets needed. The APK is signed with Android's debug key: fine for trying the app,
+# but it cannot update an app installed from the signed release (different signature).
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/prepare-android
+
+      - name: Build the APKs
+        run: bash tools/build_apk.sh
+
+      - name: Error digest (only when the build failed)
+        if: failure()
+        run: bash tools/ci_digest.sh build.log
+
+      - name: Keep the full log (only when the build failed)
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: full-build-log
+          path: build.log
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tokyo-vpn-test-apk
+          path: build/app/outputs/flutter-apk/*.apk
+          compression-level: 0
+          if-no-files-found: error

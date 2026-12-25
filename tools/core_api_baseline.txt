@@ -1,0 +1,332 @@
+  public abstract boolean includeAllNetworks();
+  public abstract boolean inet6Active();
+  public abstract boolean raw();
+  public abstract boolean underAppStore();
+  public abstract boolean underNetworkExtension();
+  public abstract boolean usePlatformAutoDetectInterfaceControl();
+  public abstract boolean usePlatformAutoRedirect();
+  public abstract boolean usePlatformBridge();
+  public abstract boolean usePlatformShell();
+  public abstract byte[] call(int, byte[]);
+  public abstract com.hiddify.core.AutoRedirectSession createAutoRedirect(byte[], com.hiddify.core.AutoRedirectHandlerRef) throws java.lang.Exception;
+  public abstract com.hiddify.core.BridgeSession createBridge(com.hiddify.core.BridgeOptions) throws java.lang.Exception;
+  public abstract com.hiddify.core.ConnectionOwner findConnectionOwner(int, java.lang.String, int, java.lang.String, int) throws java.lang.Exception;
+  public abstract com.hiddify.core.LocalDNSTransport localDNSTransport();
+  public abstract com.hiddify.core.PlatformUser lookupUser(java.lang.String) throws java.lang.Exception;
+  public abstract com.hiddify.core.ShellSession openShellSession(com.hiddify.core.PlatformUser, java.lang.String, java.util.List<java.lang.String>, java.lang.String, int, int) throws java.lang.Exception;
+  public abstract com.hiddify.core.WIFIState readWIFIState();
+  public abstract int fileDescriptor();
+  public abstract int masterFD();
+  public abstract int openTun(com.hiddify.core.TunOptions) throws java.lang.Exception;
+  public abstract int waitExit() throws java.lang.Exception;
+  public abstract java.lang.Object exchange(byte[], kotlin.coroutines.Continuation<? super com.hiddify.core.LocalDNSExchangeResult>) throws java.lang.Exception;
+  public abstract java.lang.Object lookup(java.lang.String, java.lang.String, kotlin.coroutines.Continuation<? super com.hiddify.core.LocalDNSLookupResult>) throws java.lang.Exception;
+  public abstract java.lang.String lookupSFTPServer() throws java.lang.Exception;
+  public abstract java.lang.String name();
+  public abstract java.lang.String readSystemSSHHostKey() throws java.lang.Exception;
+  public abstract java.lang.String tailscaleHostname();
+  public abstract java.util.List<com.hiddify.core.NetworkInterface> getInterfaces() throws java.lang.Exception;
+  public abstract java.util.List<java.lang.String> systemCertificates();
+  public abstract void autoDetectInterfaceControl(int) throws java.lang.Exception;
+  public abstract void cancelNotification(java.lang.String, int) throws java.lang.Exception;
+  public abstract void checkPlatformShell() throws java.lang.Exception;
+  public abstract void clearDNSCache();
+  public abstract void close() throws java.lang.Exception;
+  public abstract void closeDefaultInterfaceMonitor(com.hiddify.core.InterfaceUpdateListenerRef) throws java.lang.Exception;
+  public abstract void closeNeighborMonitor(com.hiddify.core.NeighborUpdateListenerRef) throws java.lang.Exception;
+  public abstract void onCoreStopped(int, java.lang.String);
+  public abstract void registerMyInterface(java.lang.String);
+  public abstract void resize(int, int) throws java.lang.Exception;
+  public abstract void sendNotification(com.hiddify.core.Notification) throws java.lang.Exception;
+  public abstract void setEgress(java.lang.String) throws java.lang.Exception;
+  public abstract void signal(int) throws java.lang.Exception;
+  public abstract void startDefaultInterfaceMonitor(com.hiddify.core.InterfaceUpdateListenerRef) throws java.lang.Exception;
+  public abstract void startNeighborMonitor(com.hiddify.core.NeighborUpdateListenerRef) throws java.lang.Exception;
+  public abstract void updateRouteAddressSet() throws java.lang.Exception;
+  public boolean equals(java.lang.Object);
+  public com.hiddify.core.AutoRedirectHandlerRef(long);
+  public com.hiddify.core.BridgeOptions(java.lang.String, int, java.lang.String, java.lang.String, java.lang.String, int, int);
+  public com.hiddify.core.ConnectionOwner(int, java.lang.String, java.lang.String, java.util.List<java.lang.String>, java.util.List<java.lang.String>);
+  public com.hiddify.core.GoException(java.lang.String);
+  public com.hiddify.core.InterfaceUpdateListenerRef(long);
+  public com.hiddify.core.LocalDNSExchangeResult(byte[], int, int);
+  public com.hiddify.core.LocalDNSLookupResult(java.util.List<java.lang.String>, int, int);
+  public com.hiddify.core.NeighborEntry(java.lang.String, java.lang.String, java.lang.String);
+  public com.hiddify.core.NeighborUpdateListenerRef(long);
+  public com.hiddify.core.NetworkInterface(int, int, java.lang.String, java.util.List<java.lang.String>, int, int, java.util.List<java.lang.String>, java.util.List<java.lang.String>, java.util.List<java.lang.String>, boolean);
+  public com.hiddify.core.Notification(java.lang.String, java.lang.String, int, java.lang.String, java.lang.String, java.lang.String, java.lang.String);
+  public com.hiddify.core.PlatformUser(java.lang.String, int, int, java.lang.String, java.lang.String, java.util.List<java.lang.Integer>);
+  public com.hiddify.core.RoutePrefix(java.lang.String, int, java.lang.String);
+  public com.hiddify.core.SetupOptions(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, boolean, int, boolean, long, boolean, java.lang.String, java.lang.String);
+  public com.hiddify.core.TunOptions(java.util.List<com.hiddify.core.RoutePrefix>, java.util.List<com.hiddify.core.RoutePrefix>, java.lang.String, java.util.List<java.lang.String>, int, boolean, boolean, java.util.List<com.hiddify.core.RoutePrefix>, java.util.List<com.hiddify.core.RoutePrefix>, java.util.List<com.hiddify.core.RoutePrefix>, java.util.List<com.hiddify.core.RoutePrefix>, java.util.List<com.hiddify.core.RoutePrefix>, java.util.List<com.hiddify.core.RoutePrefix>, java.util.List<java.lang.String>, java.util.List<java.lang.String>, boolean, java.lang.String, int, java.util.List<java.lang.String>, java.util.List<java.lang.String>);
+  public com.hiddify.core.WIFIState(java.lang.String, java.lang.String);
+  public com.hiddify.core._Handle(long);
+  public com.hiddify.core._Input();
+  public final boolean component10();
+  public final boolean component16();
+  public final boolean component6();
+  public final boolean component7();
+  public final boolean component8();
+  public final boolean getAutoRoute();
+  public final boolean getDebug();
+  public final boolean getFixAndroidStack();
+  public final boolean getHttpProxyEnabled();
+  public final boolean getLowMemory();
+  public final boolean getMetered();
+  public final boolean getStrictRoute();
+  public final byte[] bytes();
+  public final byte[] component1();
+  public final byte[] getMessage();
+  public final com.hiddify.core.BridgeOptions copy(java.lang.String, int, java.lang.String, java.lang.String, java.lang.String, int, int);
+  public final com.hiddify.core.ConnectionOwner copy(int, java.lang.String, java.lang.String, java.util.List<java.lang.String>, java.util.List<java.lang.String>);
+  public final com.hiddify.core.LocalDNSExchangeResult copy(byte[], int, int);
+  public final com.hiddify.core.LocalDNSLookupResult copy(java.util.List<java.lang.String>, int, int);
+  public final com.hiddify.core.NeighborEntry copy(java.lang.String, java.lang.String, java.lang.String);
+  public final com.hiddify.core.NetworkInterface copy(int, int, java.lang.String, java.util.List<java.lang.String>, int, int, java.util.List<java.lang.String>, java.util.List<java.lang.String>, java.util.List<java.lang.String>, boolean);
+  public final com.hiddify.core.Notification copy(java.lang.String, java.lang.String, int, java.lang.String, java.lang.String, java.lang.String, java.lang.String);
+  public final com.hiddify.core.PlatformUser copy(java.lang.String, int, int, java.lang.String, java.lang.String, java.util.List<java.lang.Integer>);
+  public final com.hiddify.core.RoutePrefix copy(java.lang.String, int, java.lang.String);
+  public final com.hiddify.core.SetupOptions copy(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, boolean, int, boolean, long, boolean, java.lang.String, java.lang.String);
+  public final com.hiddify.core.TunOptions copy(java.util.List<com.hiddify.core.RoutePrefix>, java.util.List<com.hiddify.core.RoutePrefix>, java.lang.String, java.util.List<java.lang.String>, int, boolean, boolean, java.util.List<com.hiddify.core.RoutePrefix>, java.util.List<com.hiddify.core.RoutePrefix>, java.util.List<com.hiddify.core.RoutePrefix>, java.util.List<com.hiddify.core.RoutePrefix>, java.util.List<com.hiddify.core.RoutePrefix>, java.util.List<com.hiddify.core.RoutePrefix>, java.util.List<java.lang.String>, java.util.List<java.lang.String>, boolean, java.lang.String, int, java.util.List<java.lang.String>, java.util.List<java.lang.String>);
+  public final com.hiddify.core.WIFIState copy(java.lang.String, java.lang.String);
+  public final com.hiddify.core._Handle get_handle$hiddifycore();
+  public final int component1();
+  public final int component18();
+  public final int component2();
+  public final int component3();
+  public final int component5();
+  public final int component6();
+  public final int component7();
+  public final int getErrno();
+  public final int getFlags();
+  public final int getGid();
+  public final int getHttpProxyServerPort();
+  public final int getIndex();
+  public final int getMode();
+  public final int getMtu();
+  public final int getPrefix();
+  public final int getRcode();
+  public final int getRouteTable();
+  public final int getRuleIndex();
+  public final int getType();
+  public final int getTypeID();
+  public final int getUid();
+  public final int getUserId();
+  public final int judgeFlowFileDescriptor();
+  public final int redirectListenerFileDescriptor();
+  public final int routeAddressSetFileDescriptor();
+  public final java.lang.Object invoke(kotlin.coroutines.Continuation<? super kotlin.Unit>);
+  public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope, kotlin.coroutines.Continuation<? super kotlin.Unit>);
+  public final java.lang.Object invokeSuspend(java.lang.Object);
+  public final java.lang.String component1();
+  public final java.lang.String component11();
+  public final java.lang.String component12();
+  public final java.lang.String component17();
+  public final java.lang.String component2();
+  public final java.lang.String component3();
+  public final java.lang.String component4();
+  public final java.lang.String component5();
+  public final java.lang.String component6();
+  public final java.lang.String component7();
+  public final java.lang.String getAddress();
+  public final java.lang.String getAppMarketingVersion();
+  public final java.lang.String getAppVersion();
+  public final java.lang.String getBasePath();
+  public final java.lang.String getBody();
+  public final java.lang.String getBridgeName();
+  public final java.lang.String getBssid();
+  public final java.lang.String getDnsMode();
+  public final java.lang.String getHomeDir();
+  public final java.lang.String getHostname();
+  public final java.lang.String getHttpProxyServer();
+  public final java.lang.String getIdentifier();
+  public final java.lang.String getInet4Port();
+  public final java.lang.String getInet6Port();
+  public final java.lang.String getInterface();
+  public final java.lang.String getListen();
+  public final java.lang.String getMacAddress();
+  public final java.lang.String getMask();
+  public final java.lang.String getName();
+  public final java.lang.String getOpenURL();
+  public final java.lang.String getProcessPath();
+  public final java.lang.String getSecret();
+  public final java.lang.String getShell();
+  public final java.lang.String getSsid();
+  public final java.lang.String getSubtitle();
+  public final java.lang.String getTempDir();
+  public final java.lang.String getTitle();
+  public final java.lang.String getTypeName();
+  public final java.lang.String getUserName();
+  public final java.lang.String getUsername();
+  public final java.lang.String getWorkingDir();
+  public final java.lang.Throwable error(int, byte[]);
+  public final java.util.List<com.hiddify.core.RoutePrefix> component1();
+  public final java.util.List<com.hiddify.core.RoutePrefix> component10();
+  public final java.util.List<com.hiddify.core.RoutePrefix> component11();
+  public final java.util.List<com.hiddify.core.RoutePrefix> component12();
+  public final java.util.List<com.hiddify.core.RoutePrefix> component13();
+  public final java.util.List<com.hiddify.core.RoutePrefix> component2();
+  public final java.util.List<com.hiddify.core.RoutePrefix> component8();
+  public final java.util.List<com.hiddify.core.RoutePrefix> component9();
+  public final java.util.List<com.hiddify.core.RoutePrefix> getInet4Address();
+  public final java.util.List<com.hiddify.core.RoutePrefix> getInet4RouteAddress();
+  public final java.util.List<com.hiddify.core.RoutePrefix> getInet4RouteExcludeAddress();
+  public final java.util.List<com.hiddify.core.RoutePrefix> getInet4RouteRange();
+  public final java.util.List<com.hiddify.core.RoutePrefix> getInet6Address();
+  public final java.util.List<com.hiddify.core.RoutePrefix> getInet6RouteAddress();
+  public final java.util.List<com.hiddify.core.RoutePrefix> getInet6RouteExcludeAddress();
+  public final java.util.List<com.hiddify.core.RoutePrefix> getInet6RouteRange();
+  public final java.util.List<java.lang.Integer> component6();
+  public final java.util.List<java.lang.Integer> getGroups();
+  public final java.util.List<java.lang.String> component1();
+  public final java.util.List<java.lang.String> component14();
+  public final java.util.List<java.lang.String> component15();
+  public final java.util.List<java.lang.String> component19();
+  public final java.util.List<java.lang.String> component20();
+  public final java.util.List<java.lang.String> component4();
+  public final java.util.List<java.lang.String> component5();
+  public final java.util.List<java.lang.String> component7();
+  public final java.util.List<java.lang.String> component8();
+  public final java.util.List<java.lang.String> component9();
+  public final java.util.List<java.lang.String> getAddresses();
+  public final java.util.List<java.lang.String> getAndroidPackageNames();
+  public final java.util.List<java.lang.String> getDnsSearchDomain();
+  public final java.util.List<java.lang.String> getDnsServer();
+  public final java.util.List<java.lang.String> getDnsServerAddress();
+  public final java.util.List<java.lang.String> getExcludePackage();
+  public final java.util.List<java.lang.String> getGateway();
+  public final java.util.List<java.lang.String> getHttpProxyBypassDomain();
+  public final java.util.List<java.lang.String> getHttpProxyMatchDomain();
+  public final java.util.List<java.lang.String> getIncludePackage();
+  public final java.util.List<java.lang.String> getProcessPaths();
+  public final kotlin.coroutines.Continuation<kotlin.Unit> create(java.lang.Object, kotlin.coroutines.Continuation<?>);
+  public final kotlin.coroutines.Continuation<kotlin.Unit> create(kotlin.coroutines.Continuation<?>);
+  public final long component9();
+  public final long getMemoryLimit();
+  public final long retain();
+  public final native boolean completeCallback(long, byte[], int);
+  public final native byte[] call(int, byte[]);
+  public final native long createCallback(com.hiddify.core._Callback);
+  public final native long retainObject(long);
+  public final native void releaseCallback(long);
+  public final native void releaseObject(long);
+  public final synchronized long acquire();
+  public final synchronized void release();
+  public final void cancelCallback(long);
+  public final void objectHandle(com.hiddify.core._Handle);
+  public final void startCallback(long, kotlin.jvm.functions.Function1<? super kotlin.coroutines.Continuation<? super kotlin.Unit>, ? extends java.lang.Object>);
+  public final void success();
+  public final void updateDefaultInterface(java.lang.String, int, boolean, boolean);
+  public final void updateNeighborTable(java.util.List<com.hiddify.core.NeighborEntry>);
+  public final void updateNetworkPath(java.lang.String);
+  public final void write0(byte[]);
+  public final void write1-7apg3OU(byte);
+  public final void write12(com.hiddify.core.AutoRedirectSession);
+  public final void write14(com.hiddify.core.BridgeSession);
+  public final void write15(com.hiddify.core.ConnectionOwner);
+  public final void write16(java.util.List<java.lang.String>);
+  public final void write17(java.util.List<com.hiddify.core.NetworkInterface>);
+  public final void write18(com.hiddify.core.NetworkInterface);
+  public final void write19(com.hiddify.core.LocalDNSTransport);
+  public final void write2(int);
+  public final void write20(com.hiddify.core.PlatformUser);
+  public final void write21(java.util.List<java.lang.Integer>);
+  public final void write22(com.hiddify.core.ShellSession);
+  public final void write26(com.hiddify.core.WIFIState);
+  public final void write28(java.util.List<com.hiddify.core.NeighborEntry>);
+  public final void write29(com.hiddify.core.NeighborEntry);
+  public final void write3(long);
+  public final void write30(com.hiddify.core.LocalDNSExchangeResult);
+  public final void write31(com.hiddify.core.LocalDNSLookupResult);
+  public final void write4(java.lang.String);
+  public final void write5(com.hiddify.core.CoreStoppedListener);
+  public final void write6(boolean);
+  public final void write7(com.hiddify.core.SetupOptions);
+  public final void write8(com.hiddify.core.PlatformInterface);
+  public final void writeLog(int, java.lang.String);
+  public int hashCode();
+  public java.lang.Object invoke(java.lang.Object);
+  public java.lang.Object invoke(java.lang.Object, java.lang.Object);
+  public java.lang.String toString();
+  public static com.hiddify.core.BridgeOptions copy$default(com.hiddify.core.BridgeOptions, java.lang.String, int, java.lang.String, java.lang.String, java.lang.String, int, int, int, java.lang.Object);
+  public static com.hiddify.core.ConnectionOwner copy$default(com.hiddify.core.ConnectionOwner, int, java.lang.String, java.lang.String, java.util.List, java.util.List, int, java.lang.Object);
+  public static com.hiddify.core.LocalDNSExchangeResult copy$default(com.hiddify.core.LocalDNSExchangeResult, byte[], int, int, int, java.lang.Object);
+  public static com.hiddify.core.LocalDNSLookupResult copy$default(com.hiddify.core.LocalDNSLookupResult, java.util.List, int, int, int, java.lang.Object);
+  public static com.hiddify.core.NeighborEntry copy$default(com.hiddify.core.NeighborEntry, java.lang.String, java.lang.String, java.lang.String, int, java.lang.Object);
+  public static com.hiddify.core.NetworkInterface copy$default(com.hiddify.core.NetworkInterface, int, int, java.lang.String, java.util.List, int, int, java.util.List, java.util.List, java.util.List, boolean, int, java.lang.Object);
+  public static com.hiddify.core.Notification copy$default(com.hiddify.core.Notification, java.lang.String, java.lang.String, int, java.lang.String, java.lang.String, java.lang.String, java.lang.String, int, java.lang.Object);
+  public static com.hiddify.core.PlatformUser copy$default(com.hiddify.core.PlatformUser, java.lang.String, int, int, java.lang.String, java.lang.String, java.util.List, int, java.lang.Object);
+  public static com.hiddify.core.RoutePrefix copy$default(com.hiddify.core.RoutePrefix, java.lang.String, int, java.lang.String, int, java.lang.Object);
+  public static com.hiddify.core.SetupOptions copy$default(com.hiddify.core.SetupOptions, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, boolean, int, boolean, long, boolean, java.lang.String, java.lang.String, int, java.lang.Object);
+  public static com.hiddify.core.TunOptions copy$default(com.hiddify.core.TunOptions, java.util.List, java.util.List, java.lang.String, java.util.List, int, boolean, boolean, java.util.List, java.util.List, java.util.List, java.util.List, java.util.List, java.util.List, java.util.List, java.util.List, boolean, java.lang.String, int, java.util.List, java.util.List, int, java.lang.Object);
+  public static com.hiddify.core.WIFIState copy$default(com.hiddify.core.WIFIState, java.lang.String, java.lang.String, int, java.lang.Object);
+  public static final byte[] getServerPublicKey();
+  public static final com.hiddify.core.Native INSTANCE;
+  public static final com.hiddify.core._Callback access$_dispatch12(com.hiddify.core.AutoRedirectSession);
+  public static final com.hiddify.core._Callback access$_dispatch14(com.hiddify.core.BridgeSession);
+  public static final com.hiddify.core._Callback access$_dispatch19(com.hiddify.core.LocalDNSTransport);
+  public static final com.hiddify.core._Callback access$_dispatch22(com.hiddify.core.ShellSession);
+  public static final com.hiddify.core._Callback access$_dispatch5(com.hiddify.core.CoreStoppedListener);
+  public static final com.hiddify.core._Callback access$_dispatch8(com.hiddify.core.PlatformInterface);
+  public static final int InterfaceTypeCellular;
+  public static final int InterfaceTypeEthernet;
+  public static final int InterfaceTypeOther;
+  public static final int InterfaceTypeWIFI;
+  public static final int access$read2(java.nio.ByteBuffer);
+  public static final java.lang.String DNSModeDisabled;
+  public static final java.lang.String DNSModeHijack;
+  public static final java.lang.String DNSModeNative;
+  public static final java.lang.String formatBytes(long);
+  public static final void addGrpcClientPublicKey(byte[]);
+  public static final void cancelStart();
+  public static final void clearCoreStoppedListener();
+  public static final void close(int);
+  public static final void pause();
+  public static final void prepareCrashSignalHandlers();
+  public static final void redirectStderr(java.lang.String);
+  public static final void reinstallCrashSignalHandlers();
+  public static final void setCoreStoppedListener(com.hiddify.core.CoreStoppedListener);
+  public static final void setMemoryLimit(boolean);
+  public static final void setup(com.hiddify.core.SetupOptions);
+  public static final void setupWithPlatform(com.hiddify.core.SetupOptions, com.hiddify.core.PlatformInterface);
+  public static final void start(java.lang.String, java.lang.String);
+  public static final void stop();
+  public static final void wake();
+  public static final void wakeNow();
+  public synchronized void close();
+  public void close();
+SO jni/arm64-v8a/libhiddifycore.so
+SO jni/armeabi-v7a/libhiddifycore.so
+SO jni/x86/libhiddifycore.so
+SO jni/x86_64/libhiddifycore.so
+final class com.hiddify.core.HiddifyCoreKt$_dispatch19$1$1 extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function1<kotlin.coroutines.Continuation<? super kotlin.Unit>, java.lang.Object> {
+final class com.hiddify.core.HiddifyCoreKt$_dispatch19$1$2 extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function1<kotlin.coroutines.Continuation<? super kotlin.Unit>, java.lang.Object> {
+final class com.hiddify.core.Native$startCallback$job$1 extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function2<kotlinx.coroutines.CoroutineScope, kotlin.coroutines.Continuation<? super kotlin.Unit>, java.lang.Object> {
+final class com.hiddify.core._Input implements java.lang.AutoCloseable {
+public final class com.hiddify.core.AutoRedirectHandlerRef implements java.lang.AutoCloseable {
+public final class com.hiddify.core.BridgeOptions {
+public final class com.hiddify.core.ConnectionOwner {
+public final class com.hiddify.core.GoException extends java.lang.RuntimeException {
+public final class com.hiddify.core.HiddifyCoreKt {
+public final class com.hiddify.core.InterfaceUpdateListenerRef implements java.lang.AutoCloseable {
+public final class com.hiddify.core.LocalDNSExchangeResult {
+public final class com.hiddify.core.LocalDNSLookupResult {
+public final class com.hiddify.core.Native {
+public final class com.hiddify.core.NeighborEntry {
+public final class com.hiddify.core.NeighborUpdateListenerRef implements java.lang.AutoCloseable {
+public final class com.hiddify.core.NetworkInterface {
+public final class com.hiddify.core.Notification {
+public final class com.hiddify.core.PlatformUser {
+public final class com.hiddify.core.RoutePrefix {
+public final class com.hiddify.core.SetupOptions {
+public final class com.hiddify.core.TunOptions {
+public final class com.hiddify.core.WIFIState {
+public final class com.hiddify.core._Handle implements java.lang.AutoCloseable {
+public interface com.hiddify.core.AutoRedirectSession {
+public interface com.hiddify.core.BridgeSession {
+public interface com.hiddify.core.CoreStoppedListener {
+public interface com.hiddify.core.LocalDNSTransport {
+public interface com.hiddify.core.PlatformInterface {
+public interface com.hiddify.core.ShellSession {
+public interface com.hiddify.core._Callback {
+}

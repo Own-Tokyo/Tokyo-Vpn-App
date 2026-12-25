@@ -1,0 +1,4 @@
+# Prebuilt cores used by the Android build. One line per core:
+#   <name> <version> <sha256 of the downloaded archive>
+# Edited by tools/update_core.sh (weekly workflow, via a Pull Request). dependencies.properties is kept in step.
+hiddify-core 6.1.0 ad4b49ef95fd643f8fc4a3baac59cf50bcb5451e1d3943438843ee7bf95142eb

@@ -1,0 +1,32 @@
+Tokyo Vpn
+=========
+
+This project is a FORK of Hiddify (https://github.com/hiddify/hiddify-app),
+an open-source VPN/proxy client by the Hiddify authors and contributors.
+It is NOT the official Hiddify app and is not made, endorsed or supported by Hiddify.
+
+Licence
+-------
+Hiddify is licensed under the GNU General Public License v3.0. This fork keeps that
+licence: see LICENSE.md. The copyright of the original code stays with the Hiddify
+authors and contributors; the changes made in this fork are released under the same licence.
+
+Source code (GPL-3.0)
+---------------------
+- This app (Tokyo Vpn): https://github.com/Own-Tokyo/Tokyo-Vpn-App
+- The prebuilt native core inside the APK is hiddify-core, built by its authors:
+  https://github.com/hiddify/hiddify-core  (version in tools/cores.txt, tag v<version>).
+  The APK downloads nothing else at build time except that core and the Dart/Gradle dependencies.
+
+Main changes in this fork
+-------------------------
+- Renamed to "Tokyo Vpn"; new applicationId, icons, banner, splash and widget artwork.
+- Links to the original project's channels, bots, donation and privacy pages replaced.
+- The in-app self-update (APK download and install) and the install-packages permission removed.
+- Desktop/iOS targets and the original release workflows removed; new GitHub Actions
+  workflows for signed and test Android builds and a weekly, compatibility-checked core update.
+- The internal Kotlin package (com.hiddify.hiddify), the native library names and the
+  MethodChannel names are unchanged on purpose: the prebuilt core depends on them.
+
+Third-party components keep their own licences (see the Dart/Gradle dependency licences
+shown in the app under Licences, and the hiddify-core repository).

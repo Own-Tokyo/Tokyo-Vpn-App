@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Tokyo Vpn mark (assets/images/logo.svg), white: the widget tints it with the connection's colour. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M4.2,32.9 L12.64,32.9 Q16.84,32.9 16.84,37.1 L16.84,58.12 Q16.84,62.32 12.64,62.32 L4.2,62.32 Q0,62.32 0,58.12 L0,37.1 Q0,32.9 4.2,32.9 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M27.779999999999998,18.2 L36.22,18.2 Q40.42,18.2 40.42,22.4 L40.42,58.12 Q40.42,62.32 36.22,62.32 L27.779999999999998,62.32 Q23.58,62.32 23.58,58.12 L23.58,22.4 Q23.58,18.2 27.779999999999998,18.2 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M51.36,27.2 L59.8,27.2 Q64,27.2 64,31.4 L64,58.199999999999996 Q64,62.4 59.8,62.4 L51.36,62.4 Q47.16,62.4 47.16,58.199999999999996 L47.16,31.4 Q47.16,27.2 51.36,27.2 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M47.16,13 A8.4,8.4 0 1,1 64,13 A8.4,8.4 0 1,1 47.16,13 Z" />
+</vector>
