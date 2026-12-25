@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   build:
@@ -25,14 +26,18 @@ jobs:
 
       - name: Error digest (only when the build failed)
         if: failure()
-        run: bash tools/ci_digest.sh build.log
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/ci_digest.sh
 
       - name: Keep the full log (only when the build failed)
         if: failure()
         uses: actions/upload-artifact@v7
         with:
           name: full-build-log
-          path: build.log
+          path: |
+            build.log
+            ci-logs
           if-no-files-found: ignore
 
       - uses: actions/upload-artifact@v7

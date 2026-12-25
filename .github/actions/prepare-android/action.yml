@@ -29,11 +29,14 @@ runs:
 
     - name: Download the pinned core
       shell: bash
-      run: bash tools/fetch_cores.sh
+      run: |
+        mkdir -p ci-logs
+        set -o pipefail
+        bash tools/fetch_cores.sh 2>&1 | tee ci-logs/core.log
 
     - name: Packages and generated code
       shell: bash
       run: |
-        flutter pub get
-        dart run slang
-        dart run build_runner build --delete-conflicting-outputs
+        mkdir -p ci-logs
+        set -o pipefail
+        { flutter pub get && dart run slang && dart run build_runner build --delete-conflicting-outputs; } 2>&1 | tee ci-logs/prepare.log
